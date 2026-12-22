@@ -1,0 +1,98 @@
+{
+ "bluetit1": {
+  "title": "Cyanistes caeruleus",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/353776381"
+ },
+ "bluetit2": {
+  "title": "Cyanistes caeruleus",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/152610665"
+ },
+ "robin1": {
+  "title": "Erithacus rubecula",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/349234165"
+ },
+ "robin2": {
+  "title": "Erithacus rubecula",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/345236518"
+ },
+ "cardinal1": {
+  "title": "Cardinalis cardinalis",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/71577658"
+ },
+ "cardinal2": {
+  "title": "Cardinalis cardinalis",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/359365123"
+ },
+ "bluejay1": {
+  "title": "Cyanocitta cristata",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/79651106"
+ },
+ "bluejay2": {
+  "title": "Cyanocitta cristata",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/349599336"
+ },
+ "sparrow1": {
+  "title": "Passer domesticus",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/209465296"
+ },
+ "sparrow2": {
+  "title": "Passer domesticus",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/104819623"
+ },
+ "blackbird1": {
+  "title": "Turdus merula",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/55192031"
+ },
+ "blackbird2": {
+  "title": "Turdus merula",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/77920097"
+ },
+ "cricket1": {
+  "title": "Gryllus campestris",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/219272343"
+ },
+ "cricket2": {
+  "title": "Gryllus campestris",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/362744635"
+ },
+ "frog1": {
+  "title": "Hyla arborea",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/214935344"
+ },
+ "frog2": {
+  "title": "Hyla arborea",
+  "author": "no rights reserved",
+  "license": "cc0",
+  "page": "https://www.inaturalist.org/observations/269846296"
+ }
+}

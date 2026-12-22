@@ -1,0 +1,2 @@
+/usr/local/bin/confuseacat	--	gen_context(system_u:object_r:confuseacat_exec_t,s0)
+/usr/bin/confuseacat		--	gen_context(system_u:object_r:confuseacat_exec_t,s0)

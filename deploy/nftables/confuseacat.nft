@@ -1,0 +1,32 @@
+#!/usr/sbin/nft -f
+# Only the home network may reach the cats, and nobody may open connections
+# faster than a browser would. Load with: nft -f confuseacat.nft
+table inet confuseacat
+delete table inet confuseacat
+table inet confuseacat {
+	set home4 {
+		type ipv4_addr
+		flags interval
+		elements = { 127.0.0.0/8, 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16 }
+	}
+	set home6 {
+		type ipv6_addr
+		flags interval
+		elements = { ::1, fe80::/10, fc00::/7 }
+	}
+	set flood4 {
+		type ipv4_addr
+		size 65535
+		flags dynamic
+		timeout 1m
+	}
+	chain input {
+		type filter hook input priority filter - 5; policy accept;
+		tcp dport != 8080 accept
+		ct state established,related accept
+		ct state invalid drop
+		ip saddr != @home4 drop
+		ip6 saddr != @home6 drop
+		ct state new add @flood4 { ip saddr limit rate over 40/second burst 120 packets } drop
+	}
+}

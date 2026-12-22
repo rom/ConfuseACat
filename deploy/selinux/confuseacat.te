@@ -1,0 +1,46 @@
+policy_module(confuseacat, 1.0.0)
+
+########################################
+# The server runs in its own domain. It may accept connections on a socket and
+# write to the journal. Everything else is denied by default.
+
+type confuseacat_t;
+type confuseacat_exec_t;
+init_daemon_domain(confuseacat_t, confuseacat_exec_t)
+
+type confuseacat_port_t;
+corenet_port(confuseacat_port_t)
+
+# --- itself ----------------------------------------------------------
+allow confuseacat_t self:process { getsched signal setrlimit setcap };
+allow confuseacat_t self:fifo_file rw_inherited_fifo_file_perms;
+allow confuseacat_t self:unix_dgram_socket { create connect write getattr };
+
+# --- network ---------------------------------------------------------
+# The socket is normally created by systemd and handed over. The second rule is
+# for running without socket activation.
+init_rw_stream_sockets(confuseacat_t)
+allow confuseacat_t self:tcp_socket { create bind listen accept read write getattr getopt setopt shutdown };
+allow confuseacat_t confuseacat_port_t:tcp_socket name_bind;
+corenet_tcp_bind_generic_node(confuseacat_t)
+
+# systemd binds the port on our behalf
+gen_require(`
+	type init_t;
+	class process2 { nnp_transition nosuid_transition };
+')
+allow init_t confuseacat_port_t:tcp_socket name_bind;
+# NoNewPrivileges= would otherwise prevent the change into our domain
+allow init_t confuseacat_t:process2 { nnp_transition nosuid_transition };
+
+# --- start-up --------------------------------------------------------
+kernel_read_network_state_symlinks(confuseacat_t)
+dev_read_sysfs(confuseacat_t)
+init_dgram_send(confuseacat_t)
+logging_send_syslog_msg(confuseacat_t)
+miscfiles_read_localization(confuseacat_t)
+
+# Make the important refusals explicit so that a later policy cannot loosen them.
+neverallow confuseacat_t self:process { execmem execstack execheap ptrace };
+neverallow confuseacat_t self:capability *;
+neverallow confuseacat_t confuseacat_exec_t:file { write append execmod };

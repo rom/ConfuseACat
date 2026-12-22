@@ -1,0 +1,32 @@
+# For distributions that use AppArmor instead of SELinux.
+# Install: cp confuseacat /etc/apparmor.d/ && apparmor_parser -r /etc/apparmor.d/confuseacat
+abi <abi/3.0>,
+include <tunables/global>
+
+profile confuseacat /usr/{local/,}bin/confuseacat {
+  # Accept TCP connections, and tell systemd that we are ready.
+  network inet stream,
+  network inet6 stream,
+  network unix dgram,
+  unix (send, connect, create, getattr, write) type=dgram,
+
+  # Read what the Go runtime asks for when it starts.
+  /usr/{local/,}bin/confuseacat mr,
+  /sys/kernel/mm/transparent_hugepage/hpage_pmd_size r,
+  /sys/fs/cgroup/** r,
+  @{PROC}/@{pid}/{cgroup,mountinfo} r,
+  @{PROC}/sys/net/core/somaxconn r,
+  @{PROC}/sys/net/mptcp/enabled r,
+  @{PROC}/sys/net/ipv6/conf/all/disable_ipv6 r,
+  /etc/localtime r,
+  /usr/share/zoneinfo/** r,
+  /{,var/}run/systemd/notify w,
+
+  # The rest is denied by default; these are denied without logging noise.
+  signal (send, receive) peer=confuseacat,
+  signal receive peer=unconfined,
+  deny capability,
+  deny ptrace,
+  deny mount,
+  deny /** x,
+}

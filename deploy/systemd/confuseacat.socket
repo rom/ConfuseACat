@@ -1,0 +1,15 @@
+# systemd opens the port, so the service itself needs no network privileges at
+# all, not even to listen. Edit with: systemctl edit confuseacat.socket
+[Unit]
+Description=ConfuseACat socket
+
+[Socket]
+# All interfaces, so that phones, tablets and TVs at home can reach it.
+# For a reverse proxy on the same machine use 127.0.0.1:8080 instead.
+ListenStream=8080
+Backlog=256
+NoDelay=true
+Accept=no
+
+[Install]
+WantedBy=sockets.target
