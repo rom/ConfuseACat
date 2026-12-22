@@ -1,0 +1,84 @@
+[Unit]
+Description=ConfuseACat, living pictures for cats
+Documentation=https://github.com/rom/confuseacat
+Requires=confuseacat.socket
+After=network.target confuseacat.socket
+StartLimitIntervalSec=5min
+StartLimitBurst=10
+
+[Service]
+Type=notify
+NotifyAccess=main
+ExecStart=/usr/local/bin/confuseacat -sandbox strict
+Restart=on-failure
+RestartSec=2s
+WatchdogSec=30s
+TimeoutStopSec=10s
+
+# An unprivileged user that exists only while the service runs
+DynamicUser=yes
+UMask=0777
+CapabilityBoundingSet=
+AmbientCapabilities=
+NoNewPrivileges=yes
+SecureBits=noroot-locked no-setuid-fixup-locked keep-caps-locked
+
+# File system: an empty root that holds nothing but the binary and the log
+# socket. NOTIFY_SOCKET is bound in by systemd itself.
+TemporaryFileSystem=/:ro
+BindReadOnlyPaths=/usr/local/bin/confuseacat
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+DevicePolicy=closed
+ProtectProc=invisible
+ProcSubset=pid
+NoExecPaths=/
+ExecPaths=/usr/local/bin/confuseacat
+RemoveIPC=yes
+
+# Kernel
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+PrivateUsers=yes
+KeyringMode=private
+
+# Network: it receives one listening socket and can open no others. Unix sockets
+# are needed to report readiness.
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+SocketBindDeny=any
+IPAddressDeny=any
+IPAddressAllow=localhost link-local
+IPAddressAllow=10.0.0.0/8 172.16.0.0/12 192.168.0.0/16 fc00::/7
+
+# System calls. The program installs a much narrower filter on itself, and the
+# groups it needs for that are added back here.
+SystemCallArchitectures=native
+SystemCallFilter=@system-service @sandbox
+SystemCallFilter=~@privileged @resources @obsolete @memlock @ipc @keyring @timer @aio @chown
+SystemCallFilter=setrlimit prlimit64 capset prctl sched_getaffinity
+SystemCallErrorNumber=EPERM
+
+# Resources
+MemoryMax=512M
+MemorySwapMax=0
+TasksMax=64
+CPUWeight=50
+LimitNOFILE=2048
+LimitCORE=0
+LimitMEMLOCK=0
+OOMPolicy=stop
+
+[Install]
+Also=confuseacat.socket

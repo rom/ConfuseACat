@@ -32,10 +32,10 @@ export class Garden extends Scene {
 
     // Undergrowth in front of and behind the log
     this.plants = [];
-    for (let i = 0; i < 26; i++) {
+    for (let i = 0; i < 40; i++) {
       const isF = i % 3 === 0, m = add(isF ? pick(ferns) : pick(blades), i % 2 === 0);
-      const x = -8 + (i / 25) * 16 + rand(-0.4, 0.4), front = i % 2;
-      m.position.set(x, front ? -3.35 : -2.6, front ? rand(1.0, 1.7) : rand(-1.6, -0.9)); m.rotation.set(0, rand(TAU), 0); m.scale.setScalar(isF ? rand(2.6, 3.6) : rand(4, 6.5));
+      const x = -8 + (i / 39) * 16 + rand(-0.4, 0.4), front = i % 2;
+      m.position.set(x, front ? -2.75 : -3.15, front ? rand(1.0, 1.7) : rand(-1.6, -0.9)); m.rotation.set(0, rand(TAU), 0); m.scale.setScalar((isF ? rand(2.6, 3.6) : rand(4, 6.5)) * (front ? 0.95 : 1.35));
       m.userData.sw = rand(TAU); this.set.add(m); this.plants.push(m);
     }
     const flowers = await Promise.all(['daisy', 'daisy', 'cornflower2', 'coneflower'].map((n) => photoMesh(n, { relief: 0.4 })));

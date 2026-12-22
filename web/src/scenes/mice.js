@@ -36,7 +36,7 @@ export class Mice extends Scene {
   height(x, z) { return 0.1 * Math.sin(x * 0.9 + 1) * Math.cos(z * 0.7) + 0.04 * Math.sin(x * 2.3 + z * 1.9); }
 
   layout() {
-    const c = this.camera, tall = this.aspect < 1; c.position.set(0, tall ? 7.0 : 3.7, tall ? 9.8 : 7.6); this.look = V(0, 0.15, tall ? -0.4 : -0.35); c.lookAt(this.look);
+    const c = this.camera, tall = this.aspect < 1; c.position.set(0, tall ? 7.0 : 3.7, tall ? 9.8 : 7.6); this.look = V(0, 0.15, tall ? -0.4 : -0.35); c.lookAt(this.look); this.scene.fog.near = tall ? 14 : 9.5; this.scene.fog.far = tall ? 21 : 16.5;
     this.half = this.view(c.position.distanceTo(this.look)).w / 2; this.obs = [];
     for (const m of this.props) { m.position.x = m.userData.fx * Math.max(this.half * (1 + clamp(-m.position.z, 0, 6) * 0.1), 2.2); if (m.userData.r) this.obs.push({ x: m.position.x, z: m.position.z, r: m.userData.r }); }
     this.mice.forEach((m) => this.choose(m));

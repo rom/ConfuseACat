@@ -1,0 +1,19 @@
+# From the repository root: docker compose -f deploy/container/compose.yaml up -d
+services:
+  confuseacat:
+    build:
+      context: ../..
+      dockerfile: deploy/container/Containerfile
+    image: confuseacat
+    ports: ["8080:8080"]
+    read_only: true
+    user: "65532:65532"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+      - seccomp=./seccomp.json
+    pids_limit: 64
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 2
+    restart: unless-stopped

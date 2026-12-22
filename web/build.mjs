@@ -6,7 +6,7 @@ import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 const opts = {
   entryPoints: { app: 'src/main.js', style: 'src/style.css' },
   outdir: 'static', bundle: true, minify: true, format: 'esm', target: ['es2021', 'safari15'],
-  legalComments: 'linked', logLevel: 'info', external: ['/flags/*', '/assets/*'],
+  legalComments: 'linked', logLevel: 'info', external: ['/flags/*', '/assets/*', '/fonts/*', '/img/*'],
 };
 
 const flags = ['gb', 'se', 'no', 'dk', 'fi', 'de', 'fr', 'es', 'it', 'jp'];

@@ -1,0 +1,111 @@
+ConfuseACat: sources and credits
+
+Film (trimmed, scaled, re-encoded, sound removed)
+
+* Hedgehog, red squirrel and common chaffinch: we are huge
+  Tero Laakso
+  CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+  https://archive.org/details/Flickr-35733105592
+
+* Skipper Butterflies on a Butterfly Bush
+  jcapaldi, https://www.flickr.com/photos/jcapaldi
+  CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+  https://archive.org/details/Flickr-7516621088
+
+* Ruby-Throated Hummingbird in NW Houston, Texas
+  utahdarkhorse, https://www.flickr.com/photos/utahdarkhorse
+  CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+  https://archive.org/details/Flickr-4971703222
+
+* Aquarium Stock Video (Charleston, SC, USA, 2013), used for jellyfish, fish school and turtle
+  Iwan 'qubodup' Gabovitch
+  CC0 1.0
+  https://archive.org/details/aquarium-stock-video
+
+Animal, coral and flower photographs (cut out from the background)
+From iNaturalist, dedicated to the public domain by their authors (CC0 1.0)
+
+* admiral: https://www.inaturalist.org/observations/90554092
+* anemone_pink: https://www.inaturalist.org/observations/236220567
+* anemone_red: https://www.inaturalist.org/observations/137112216
+* beetle: https://www.inaturalist.org/observations/379877258
+* bicolor: https://www.inaturalist.org/observations/191578677
+* birdwing: https://www.inaturalist.org/observations/193805599
+* bluejay: https://www.inaturalist.org/observations/159550857
+* bluetit: https://www.inaturalist.org/observations/254102596
+* bluetit2: https://www.inaturalist.org/observations/36865636
+* cardinal: https://www.inaturalist.org/observations/335973415
+* checkerspot: https://www.inaturalist.org/observations/289665988
+* clarkii: https://www.inaturalist.org/observations/90821457
+* coneflower: https://www.inaturalist.org/observations/299203115
+* coneflower2: https://www.inaturalist.org/observations/53966046
+* coral_blue: https://www.inaturalist.org/observations/153179901
+* coral_elkhorn: https://www.inaturalist.org/observations/76583386
+* coral_finger: https://www.inaturalist.org/observations/100765119
+* coral_gold: https://www.inaturalist.org/observations/73347152
+* coral_soft: https://www.inaturalist.org/observations/100765528
+* coral_table: https://www.inaturalist.org/observations/340278305
+* coral_white: https://www.inaturalist.org/observations/100841838
+* cornflower: https://www.inaturalist.org/observations/227571594
+* cornflower2: https://www.inaturalist.org/observations/255694717
+* daisy: https://www.inaturalist.org/observations/374908356
+* emperor: https://www.inaturalist.org/observations/235686517
+* eyed: https://www.inaturalist.org/observations/117988758
+* feather: https://www.inaturalist.org/observations/318467147
+* fly: https://www.inaturalist.org/observations/173621522
+* gecko: https://www.inaturalist.org/observations/141562559
+* goldfinch: https://www.inaturalist.org/observations/43390778
+* ladybird: https://www.inaturalist.org/observations/223853634
+* lily: https://www.inaturalist.org/observations/380873295
+* lilypad: https://www.inaturalist.org/observations/118983165
+* lilypad2: https://www.inaturalist.org/observations/90701403
+* lined: https://www.inaturalist.org/observations/244273397
+* monarch: https://www.inaturalist.org/observations/148073055
+* poppy: https://www.inaturalist.org/observations/74230005
+* poppy2: https://www.inaturalist.org/observations/84523031
+* powderblue: https://www.inaturalist.org/observations/235686283
+* raccoon: https://www.inaturalist.org/observations/397371474
+* regal: https://www.inaturalist.org/observations/90067530
+* roach: https://www.inaturalist.org/observations/143511160
+* robin: https://www.inaturalist.org/observations/330302793
+* sohal: https://www.inaturalist.org/observations/190676760
+* sponge: https://www.inaturalist.org/observations/161610628
+* teardrop: https://www.inaturalist.org/observations/8953072
+* tenlined: https://www.inaturalist.org/observations/108138336
+* tiger: https://www.inaturalist.org/observations/97821237
+* tomato: https://www.inaturalist.org/observations/241067760
+* zebra: https://www.inaturalist.org/observations/209245890
+
+Koi, bird wings: painted by the scripts in tools/assets.
+
+Recordings (trimmed, filtered)
+From iNaturalist, CC0 1.0
+
+* blackbird1: Turdus merula, https://www.inaturalist.org/observations/55192031
+* blackbird2: Turdus merula, https://www.inaturalist.org/observations/77920097
+* bluejay1: Cyanocitta cristata, https://www.inaturalist.org/observations/79651106
+* bluejay2: Cyanocitta cristata, https://www.inaturalist.org/observations/349599336
+* bluetit1: Cyanistes caeruleus, https://www.inaturalist.org/observations/353776381
+* bluetit2: Cyanistes caeruleus, https://www.inaturalist.org/observations/152610665
+* cardinal1: Cardinalis cardinalis, https://www.inaturalist.org/observations/71577658
+* cardinal2: Cardinalis cardinalis, https://www.inaturalist.org/observations/359365123
+* cricket1: Gryllus campestris, https://www.inaturalist.org/observations/219272343
+* cricket2: Gryllus campestris, https://www.inaturalist.org/observations/362744635
+* frog1: Hyla arborea, https://www.inaturalist.org/observations/214935344
+* frog2: Hyla arborea, https://www.inaturalist.org/observations/269846296
+* robin1: Erithacus rubecula, https://www.inaturalist.org/observations/349234165
+* robin2: Erithacus rubecula, https://www.inaturalist.org/observations/345236518
+* sparrow1: Passer domesticus, https://www.inaturalist.org/observations/209465296
+* sparrow2: Passer domesticus, https://www.inaturalist.org/observations/104819623
+
+3D scans, surfaces and panoramas
+Poly Haven, CC0 1.0, https://polyhaven.com
+
+* models: boulder_01, coast_rocks_05, dead_tree_trunk, dry_branches_medium_01, fern_02, food_apple_01, grass_medium_01, grass_medium_02, rock_moss_set_01, street_rat, tree_stump_01
+* surfaces: curly_teddy_natural, dirty_carpet, forest_ground_06, herringbone_parquet, multicolored_pebble_floor, raw_wooden_floor_01, sand_02, weathered_planks, wood_floor_worn
+
+Software in the browser
+
+* three.js, MIT, https://threejs.org
+* flag-icons, MIT, https://github.com/lipis/flag-icons
+* Bricolage Grotesque, SIL OFL 1.1 (fonts/OFL.txt), https://github.com/ateliertriay/bricolage

@@ -117,7 +117,7 @@ export const FX_NAMES = Object.keys(FX);
 function kit(c, noise, out) {
   return {
     o(t, d, v, f0, f1, type = 'sine') { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(0.008, d * 0.2)); g.gain.exponentialRampToValueAtTime(0.0008, t + d * 1.3); o.connect(g).connect(out); o.start(t); o.stop(t + d * 1.4); },
-    n(t, d, v, f, q = 1, type = 'bandpass', f1 = f, att = 0.004) { const n = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); n.buffer = noise; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + att); g.gain.exponentialRampToValueAtTime(0.0008, t + d + att); n.connect(b).connect(g).connect(out); n.start(t, rand(1), d + att + 0.05); },
+    n(t, d, v, f, q = 1, type = 'bandpass', f1 = f, att = 0.004) { const n = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); n.buffer = noise; b.type = type; b.Q.value = q; b.frequency.setValueAtTime(f, t); b.frequency.exponentialRampToValueAtTime(f1, t + d); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v * 2.2, t + att); g.gain.exponentialRampToValueAtTime(0.0008, t + d + att); n.connect(b).connect(g).connect(out); n.start(t, rand(1), d + att + 0.05); },
     bell(t, f, v, d) { for (const [r, a, q] of [[1, 1, 1], [2.76, 0.4, 0.5], [5.4, 0.16, 0.25]]) this.o(t, d * q, v * a, f * r, f * r * 0.999); },
     buzz(t, d, v, f) { const o = c.createOscillator(), b = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * 1.22, t + d * 0.35); o.frequency.linearRampToValueAtTime(f * 0.9, t + d); b.type = 'bandpass'; b.frequency.value = 900; b.Q.value = 0.6; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + 0.06); g.gain.linearRampToValueAtTime(0, t + d); o.connect(b).connect(g).connect(out); o.start(t); o.stop(t + d + 0.02); },
   };
@@ -142,7 +142,7 @@ export class AudioEngine {
     if (this.ctx.state !== 'running') this.ctx.resume().catch(() => {});
     if (this.want) { const w = this.want; this.want = null; this.play(...w); }
   }
-  apply() { if (!this.ctx) return; const t = this.ctx.currentTime, c = (v) => v * v * 2; this.music.gain.setTargetAtTime(c(this.vol.music), t, 0.05); this.fx.gain.setTargetAtTime(c(this.vol.sfx) * 1.3, t, 0.05); this.master.gain.setTargetAtTime(this.muted ? 0 : 1, t, 0.05); }
+  apply() { if (!this.ctx) return; const t = this.ctx.currentTime, c = (v) => v * v * 2; this.music.gain.setTargetAtTime(c(this.vol.music) * 1.6, t, 0.05); this.fx.gain.setTargetAtTime(c(this.vol.sfx) * 1.9, t, 0.05); this.master.gain.setTargetAtTime(this.muted ? 0 : 1, t, 0.05); }
   play(style, lvl) { if (!this.ctx) { this.want = [style, lvl]; return; } this.m.start(style, lvl); }
   setLevel(n) { if (this.want) this.want[1] = n; this.m?.setLevel(n); }
   stop() { this.want = null; this.m?.stop(); }

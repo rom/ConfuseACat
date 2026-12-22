@@ -64,7 +64,7 @@ export class Toys extends Scene {
     for (const b of this.balls) {
       if (!b.on) continue; b.v.y -= 12 * dt; b.pos.addScaledVector(b.v, dt);
       if (b.pos.y < b.r) { b.pos.y = b.r; if (b.v.y < -1 && b.bounce) { this.audio.sfx('bounce', { pan: b.pos.x / this.half, vol: clamp(-b.v.y / 9, 0.05, 0.5) }); b.v.y *= -b.bounce; } else b.v.y = 0; const f = Math.exp(-(b.bounce ? 0.35 : 0.75) * dt); b.v.x *= f; b.v.z *= f; }
-      const w = this.half - b.r * 0.6; if (Math.abs(b.pos.x) > w) { b.pos.x = clamp(b.pos.x, -w, w); b.v.x *= -0.7; } if (b.pos.z > this.zf) { b.pos.z = this.zf; b.v.z = -Math.abs(b.v.z) * 0.7; } if (b.pos.z < this.zb) { b.pos.z = this.zb; b.v.z = Math.abs(b.v.z) * 0.7; }
+      const w = this.half * (1 - Math.max(0, b.pos.z) * 0.09) - b.r * 0.9; if (Math.abs(b.pos.x) > w) { b.pos.x = clamp(b.pos.x, -w, w); b.v.x *= -0.7; } if (b.pos.z > this.zf) { b.pos.z = this.zf; b.v.z = -Math.abs(b.v.z) * 0.7; } if (b.pos.z < this.zb) { b.pos.z = this.zb; b.v.z = Math.abs(b.v.z) * 0.7; }
       for (const o of this.balls) if (o !== b && o.on) { const d = b.pos.clone().sub(o.pos), l = d.length(), r = b.r + o.r; if (l < r && l > 1e-3) { d.divideScalar(l); const vr = o.v.clone().sub(b.v).dot(d), im = o.mass / (b.mass + o.mass); b.pos.addScaledVector(d, (r - l) * im); o.pos.addScaledVector(d, -(r - l) * (1 - im)); if (vr > 0) { b.v.addScaledVector(d, vr * 1.7 * im); o.v.addScaledVector(d, -vr * 1.7 * (1 - im)); } } }
       const s = Math.hypot(b.v.x, b.v.z); if (s > 0.01) { ax.set(b.v.z / s, 0, -b.v.x / s); q.setFromAxisAngle(ax, (s * dt) / b.r); b.m.quaternion.premultiply(q); }
       b.m.position.copy(b.pos); if (b.thread) this.updateThread(b, dt);
