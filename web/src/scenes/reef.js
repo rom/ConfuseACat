@@ -25,6 +25,7 @@ export function addCaustics(sh) {
       outgoingLight += diffuseColor.rgb*vec3(.75,1.,.95)*clamp(cau(vCW.xz*.55+vCW.y*.25),0.,1.4)*up*uCK*2.2;\n#include <opaque_fragment>`);
 }
 addCaustics.key = 'cau';
+addCaustics.set = (t) => { caustic.uCT.value = t; };
 
 export class Reef extends Scene {
   async init() {

@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Scene } from '../stage.js';
-import { texture, parts } from '../assets.js';
+import { texture, parts, grassParts } from '../assets.js';
 import { backdrop, motes, Particles } from '../sprites.js';
 import { Bird, SPECIES } from '../bird.js';
 import { photoMesh } from '../photomesh.js';
@@ -14,7 +14,7 @@ export class Garden extends Scene {
     this.exposure = 1.05;
     this.camera.fov = 28; this.camera.position.set(0, 0.35, 10.5);
     const [bg, trunk, ferns, branches, blades] = await Promise.all([
-      texture(`/assets/backdrops/${pick(['garden', 'garden', 'garden2'])}.webp`), parts('dead_tree_trunk'), parts('fern_02'), parts('dry_branches_medium_01'), parts('grass_medium_01'),
+      texture(`/assets/backdrops/${pick(['garden', 'garden', 'garden2'])}.webp`), parts('dead_tree_trunk'), parts('fern_02'), parts('dry_branches_medium_01'), grassParts('grass_medium_01'),
     ]);
     this.bg = backdrop(bg, this.camera, 26, 1.18); scene.add(this.bg);
     this.ambient(0xbfd8e8, 0x55683a, 0.75);

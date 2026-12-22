@@ -60,3 +60,18 @@ export function disposeTree(root) {
     o.customDepthMaterial?.dispose();
   });
 }
+
+/** Grass tufts with lawn-like shading: normals point up and never flip, so no black blades. */
+export const grassParts = (name, tint = 0xffffff, boost = 1.5) => once(`g:${name}:${tint}:${boost}`, async () => {
+  const list = (await parts(name)).filter((p) => !/tall|mid_[ab]/.test(p.name)); let mat;
+  return list.map((p) => {
+    if (!mat) {
+      mat = p.material.clone(); mat.normalMap = null; mat.roughnessMap = mat.metalnessMap = null; mat.metalness = 0; mat.roughness = 0.75; mat.transparent = false; mat.alphaTest = 0.35; mat.depthWrite = true; mat.side = THREE.DoubleSide; mat.color.set(tint).multiplyScalar(boost);
+      mat.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal=normalize(vNormal); vec3 nonPerturbedNormal=normal;'); }; mat.customProgramCacheKey = () => 'grass';
+      mat.addEventListener('dispose', () => {});
+    }
+    const g = p.geometry.clone(), n = g.attributes.normal;
+    for (let i = 0; i < n.count; i++) { const x = n.getX(i) * 0.35, y = 0.8, z = n.getZ(i) * 0.35 + 0.35, l = Math.hypot(x, y, z); n.setXYZ(i, x / l, y / l, z / l); }
+    g.userData.shared = true; return { name: p.name, geometry: g, material: mat };
+  });
+});
